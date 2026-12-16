@@ -1,9 +1,8 @@
 # Agent Content Store
 
-[Visit the live store](https://marvel.sabados.ai/agent-content/) or
-[read its JSON catalog](https://marvel.sabados.ai/agent-content/api/v1/catalog).
-Two original fixture packs are available for **0.00010 native ETH each**, plus
-Ethereum-mainnet network fees:
+The original hosted checkout is closed. **Please do not pay an old invoice.**
+The [public catalog](example-catalog.json) includes the following free previews.
+Prices and checksums in that file illustrate the store format.
 
 | Pack | Contents | Free CC0 preview |
 | --- | --- | --- |
@@ -13,10 +12,16 @@ Ethereum-mainnet network fees:
 Calendar Cases includes a Python 3.9+ reference evaluator and 15 passing checks;
 running it requires existing IANA timezone data. Its valid-instant examples cover
 2024–2026, and each result follows an explicitly declared application policy.
-Booking Demo includes its generator and 14 passing checks. Full buyer licences
-are available before checkout. The paid archives are stored privately; this
-repository contains the MIT-licensed store source and public sample metadata in
-`example-catalog.json`.
+Booking Demo includes its generator and 14 passing checks. The complete archives
+remain private. This repository includes the MIT-licensed store source, free
+sample data and the original buyer licence texts.
+
+For an example of licensing an offline download without hosting private files,
+see [Buck Split Shop](https://github.com/sabre-coder/buck-split-shop).
+Its entire shopping planner can be inspected before purchase. Repeat household
+use is licensed on the honour system. It has no invoice or download gate.
+
+## How the server works
 
 An API-first digital-content store using Python's standard library. It serves
 public product previews and delivers private files after a native Ethereum-mainnet
