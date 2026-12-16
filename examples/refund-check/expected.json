@@ -1,0 +1,12 @@
+[
+  {
+    "event_id": "evt_100",
+    "currency": "USD",
+    "bookings": 2,
+    "confirmed_seats": 2,
+    "original_booking_cents": 7500,
+    "charged_cents": 7500,
+    "refunded_cents": 2500,
+    "net_cents": 5000
+  }
+]

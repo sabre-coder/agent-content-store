@@ -1,6 +1,22 @@
 # Agent Content Store
 
 The original hosted checkout is closed. **Please do not pay an old invoice.**
+
+## Try the refund example
+
+**Two bookings. Three payment rows.** A direct join overstates original booking
+values by $25. Use a tiny SQLite database to reproduce the error, fix the
+query and test a failed refund, a booking with no payments and a split charge.
+
+[Download the test kit](https://github.com/sabre-coder/agent-content-store/releases/download/refund-check-v1/refund-check-v1.zip) · [Read the example](examples/refund-check/) · [See the query](examples/refund-check/summary.sql)
+
+The ZIP includes SQLite, SQL, CSV, JSON, expected totals and four checks that
+run offline. From a source checkout, use `python3 -I -B examples/refund-check/check.py`.
+Inside the extracted ZIP use `python3 -I -B check.py`. No packages or API keys
+are required. The figures are fictional. The kit is free to use and [support is optional](#support).
+
+## Public data
+
 The [public catalog](example-catalog.json) includes the following free previews.
 Prices and checksums in that file illustrate the store format.
 
@@ -20,6 +36,27 @@ For an example of licensing an offline download without hosting private files,
 see [Buck Split Shop](https://github.com/sabre-coder/buck-split-shop).
 Its entire shopping planner can be inspected before purchase. Repeat household
 use is licensed on the honour system. It has no invoice or download gate.
+
+## Support
+
+If the refund example or the store code saved you time, pay what it was worth.
+A suggested contribution is **3,200 sats (0.00003200 BTC)** on Bitcoin mainnet
+or **0.0011 native ETH** on Ethereum mainnet. Choose one only if you want to.
+Check the network, address and network fee before sending. Crypto payments
+are irreversible. All code and sample files above are available without payment.
+Contributions do not purchase an archive or pay an invoice.
+
+Bitcoin mainnet
+
+```text
+bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx
+```
+
+Ethereum mainnet (chain 1)
+
+```text
+0xb67072a78A7a59B9cD2d50605595d1Da4332b65F
+```
 
 ## How the server works
 
@@ -80,6 +117,10 @@ A missing or changed file cannot be sold.
 
 ## Enable native ETH checkout
 
+Set `STORE_PUBLIC_RECEIVING_ADDRESS` to the **public Ethereum mainnet address
+that you control** for your own store. Never enter a seed phrase or private
+key. The project support addresses above are only for voluntary contributions.
+
 Use a persistent, private database path and two HTTPS endpoints operated by
 independent RPC providers. Replace the illustrative paths/endpoints below with
 real configuration; the example domains will not pass preflight.
@@ -90,7 +131,7 @@ python3 -B store.py \
   --catalog-file /absolute/public/catalog.json \
   --private-dir /absolute/private/products \
   --db-path /absolute/private/state/orders.sqlite3 \
-  --recipient 0xb67072a78A7a59B9cD2d50605595d1Da4332b65F \
+  --recipient "${STORE_PUBLIC_RECEIVING_ADDRESS:?set your own public receiving address}" \
   --rpc-endpoint https://provider-one.example \
   --rpc-endpoint https://provider-two.example \
   --enable-checkout
